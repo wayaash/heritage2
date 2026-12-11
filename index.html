@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Institute, Vidisha | NEET, JEE & CBSE Foundation by Dr. Ashish Shrivastava</title>
+
+  <!-- Google Fonts: Syne, Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for crisp academic & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'Syne', 'sans-serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050816',
+            midnight: '#0B1126',
+            gold: '#F59E0B',
+            emeraldBrand: '#10B981',
+            royal: '#6366F1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME SYSTEM (DARK-FIRST LUXURY + LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #050816;
+      --bg-secondary: #0b1126;
+      --bg-card: rgba(15, 23, 48, 0.65);
+      --bg-glass: rgba(8, 13, 32, 0.72);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(245, 158, 11, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-gold: #f59e0b;
+      --accent-indigo: #6366f1;
+      --accent-emerald: #10b981;
+    }
+
+    html.light-mode {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #eef2ff;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-glow: rgba(99, 102, 241, 0.4);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #6366f1, #f59e0b);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       SCROLL PROGRESS BAR & MOUSE SPOTLIGHT
+       ========================================================================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #f59e0b, #10b981);
+      z-index: 100;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+    }
+
+    #mouse-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.11), transparent 45%);
+      transition: opacity 0.3s ease;
+    }
+
+    /* ==========================================================================
+       STICKY BREAKING NEWS TICKER (SEAMLESS INFINITE MARQUEE)
+       ========================================================================== */
+    .ticker-wrap {
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 34s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .live-dot {
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ef4444;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #ef4444;
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       GLASSMORPHISM & ANIMATED GRADIENT BORDERS
+       ========================================================================== */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    .glass-nav {
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .glow-border-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-border-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(120deg, transparent 20%, rgba(245, 158, 11, 0.55), rgba(99, 102, 241, 0.65), rgba(16, 185, 129, 0.55), transparent 80%);
+      background-size: 250% 250%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      animation: border-flow 4s linear infinite;
+      border-radius: inherit;
+    }
+
+    .glow-border-card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes border-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       FLOATING AMBIENT ORBS & ANIMATED TEXT GRADIENTS
+       ========================================================================== */
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.28;
+      pointer-events: none;
+      animation: float-orb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes float-orb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.12); }
+      100% { transform: translate(-25px, 25px) scale(0.95); }
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-royal {
+      background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 45%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Typing Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      background-color: #f59e0b;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink-cursor 0.8s step-end infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONS (SLIDE-UP, SCALE-IN, BLUR-TO-SHARP)
+       ========================================================================== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-blur {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+    }
+
+    .revealed {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+      filter: blur(0) !important;
+    }
+
+    /* ==========================================================================
+       3D TILT CARDS & MAGNETIC BUTTON RIPPLE
+       ========================================================================== */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple-anim 0.6s linear;
+      background-color: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+    }
+
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       DUAL-DIRECTION INFINITE TESTIMONIAL MARQUEE
+       ========================================================================== */
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+    }
+
+    .marquee-left {
+      animation: marquee-l 38s linear infinite;
+    }
+
+    .marquee-right {
+      animation: marquee-r 42s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-row {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-l {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marquee-r {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Subtle Animated Grid Background */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+    }
+
+    /* Modal Backdrop Animation */
+    .modal-enter {
+      animation: modal-pop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modal-pop {
+      from { opacity: 0; transform: scale(0.94) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Mouse-Follow Spotlight Glow -->
+  <div id="mouse-spotlight"></div>
+
+  <!-- ========================================================================
+       1. STICKY BREAKING NEWS TICKER (LIVE SYNCED WITH FIRESTORE)
+       ======================================================================== -->
+  <div id="breaking-news-bar" class="sticky top-0 z-50 bg-gradient-to-r from-[#090d24] via-[#13183b] to-[#090d24] border-b border-amber-500/30 text-white shadow-lg shadow-amber-500/5">
+    <div class="max-w-7xl mx-auto flex items-center h-10 px-2 sm:px-4">
+      <!-- Pulsing LIVE BREAKING Badge -->
+      <div class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-500 text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase px-3 py-1 rounded-full shrink-0 shadow-md shadow-red-600/30 mr-3">
+        <span class="live-dot"></span>
+        <span>BREAKING</span>
+      </div>
+
+      <!-- Seamless Infinite Marquee -->
+      <div class="ticker-wrap flex-1">
+        <div id="breaking-ticker-track" class="ticker-track items-center gap-8 text-xs sm:text-sm font-medium text-amber-100/95">
+          <!-- Populated dynamically via JS / Firestore -->
+        </div>
+      </div>
+
+      <!-- Quick Enquire Link in Ticker -->
+      <a href="#admissions" class="hidden md:inline-flex items-center gap-1.5 ml-3 text-xs font-bold text-amber-400 hover:text-amber-300 shrink-0 transition">
+        Apply Now <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. GLASSMORPHISM NAVBAR
+       ======================================================================== -->
+  <header id="main-navbar" class="sticky top-10 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-indigo-600 p-[2px] shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+            <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center">
+              <span class="font-syne font-extrabold text-lg text-gradient-gold">H</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-base sm:text-lg leading-tight tracking-tight">
+              HERITAGE <span class="text-amber-400">INSTITUTE</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-slate-400">
+              Vidisha • NEET • JEE • CBSE
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+          <a href="#courses" class="hover:text-amber-400 transition">Courses</a>
+          <a href="#mentor" class="hover:text-amber-400 transition">Director</a>
+          <a href="#facilities" class="hover:text-amber-400 transition">Facilities</a>
+          <a href="#notices" class="hover:text-amber-400 transition">Notices</a>
+          <a href="#gallery" class="hover:text-amber-400 transition">Campus</a>
+          <a href="#admissions" class="hover:text-amber-400 transition">Admissions</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Dark / Light Mode Toggle -->
+          <button id="theme-toggle" aria-label="Toggle Dark/Light Theme" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 hover:scale-105 transition">
+            <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+          </button>
+
+          <!-- Admin CMS Portal Button -->
+          <button id="open-admin-btn" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card border border-indigo-500/30 text-xs font-bold text-indigo-300 hover:text-white hover:border-indigo-400 transition">
+            <i class="fa-solid fa-shield-halved text-indigo-400"></i>
+            <span>Admin Portal</span>
+          </button>
+
+          <!-- CTA Button -->
+          <a href="#admissions" class="btn-magnetic inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40">
+            <span>Free Demo</span>
+            <i class="fa-solid fa-sparkles text-xs"></i>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-200">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-slate-700/40 px-4 py-4 space-y-2">
+      <a href="#courses" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Courses & Batches</a>
+      <a href="#mentor" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Dr. Ashish Shrivastava</a>
+      <a href="#facilities" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Facilities & Support</a>
+      <a href="#notices" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Live Notice Board</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Campus Gallery</a>
+      <a href="#admissions" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-indigo-500/10 font-semibold text-sm">Book Free Demo</a>
+      <button id="mobile-admin-btn" class="w-full text-left px-4 py-2.5 rounded-xl bg-indigo-500/15 text-indigo-300 font-bold text-sm">
+        <i class="fa-solid fa-shield-halved mr-2"></i> Open Admin CMS Portal
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. HERO SECTION WITH INTERACTIVE PARTICLE CANVAS
+       ======================================================================== -->
+  <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden bg-grid-pattern pt-12 pb-20">
+    <!-- Interactive HTML5 Constellation / Molecular Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Ambient Orbs -->
+    <div class="orb w-72 h-72 sm:w-96 sm:h-96 bg-indigo-600 top-10 -left-20"></div>
+    <div class="orb w-72 h-72 sm:w-96 sm:h-96 bg-amber-500 bottom-10 -right-20" style="animation-delay: -5s;"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Prestige Badge -->
+          <div class="reveal-up inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-amber-500/30 text-xs sm:text-sm font-semibold">
+            <span class="flex items-center gap-1 text-amber-400">
+              <i class="fa-solid fa-star"></i> 4.9/5.0
+            </span>
+            <span class="text-slate-500">|</span>
+            <span class="text-slate-300">Vidisha's #1 Premier NEET & JEE Institute</span>
+          </div>
+
+          <!-- Kinetic Headline -->
+          <h1 class="reveal-up font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-tight" style="transition-delay: 80ms;">
+            Sculpting Future
+            <span class="block text-gradient-gold">Doctors & Engineers</span>
+            <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold mt-3 text-slate-300">
+              <span id="typing-tagline" class="text-gradient-royal"></span><span class="typing-cursor"></span>
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="reveal-up text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed" style="transition-delay: 160ms;">
+            Led by <strong class="text-amber-400 font-bold">Dr. Ashish Shrivastava</strong>, Heritage Institute Vidisha combines NCERT-first conceptual mastery, rigorous OMR/CBT mock testing, and personalized mentorship to turn academic ambition into top All-India Ranks.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="reveal-up flex flex-wrap items-center gap-4 pt-2" style="transition-delay: 240ms;">
+            <a href="#admissions" class="btn-magnetic inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02]">
+              <span>Book Free Demo Class</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="tel:+919827313828" class="btn-magnetic inline-flex items-center gap-3 px-6 py-4 rounded-2xl glass-card border border-slate-600/40 font-bold text-sm sm:text-base hover:border-amber-400/60">
+              <i class="fa-solid fa-phone-volume text-emerald-400"></i>
+              <span>+91 98273 13828</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="reveal-up flex flex-wrap items-center gap-6 pt-4 text-xs sm:text-sm text-slate-400 font-medium" style="transition-delay: 320ms;">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> NCERT-First Biology & Strategy</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 48+ Verified 5★ Reviews</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Rajeev Nagar, Vidisha</div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card (3D Tilt) -->
+        <div class="lg:col-span-5 reveal-scale" style="transition-delay: 200ms;">
+          <div class="tilt-card glow-border-card rounded-3xl p-[2px] shadow-2xl shadow-indigo-950/60">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
+              <!-- Hero Featured Image -->
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-slate-700/50">
+                <img
+                  id="hero-featured-img"
+                  src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+                  alt="Heritage Institute Vidisha Students & Mentorship"
+                  onerror="this.src='https://placehold.co/900x675/0b1126/f59e0b?text=Heritage+Institute+Vidisha'"
+                  class="w-full h-full object-cover transition duration-700 hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                      Admissions Open 2026–27
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1.5">NEET • JEE • Foundation</h3>
+                  </div>
+                  <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black shadow-lg">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Batch Info Strip -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/20 p-3.5">
+                  <div class="text-[11px] uppercase tracking-wider text-indigo-300 font-bold">Lead Mentor</div>
+                  <div class="font-display font-bold text-sm sm:text-base mt-0.5">Dr. Ashish Shrivastava</div>
+                  <div class="text-xs text-slate-400">Biology & NEET Strategy</div>
+                </div>
+                <div class="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3.5">
+                  <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Campus Timings</div>
+                  <div class="font-display font-bold text-sm sm:text-base mt-0.5">10 AM – 8 PM</div>
+                  <div class="text-xs text-slate-400">Mon–Sat | Sun till 2 PM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ANIMATED STATS COUNTER BAR
+       ======================================================================== -->
+  <section class="relative z-10 -mt-6 mb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/20 shadow-2xl">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <div class="reveal-up">
+          <div class="font-display font-black text-3xl sm:text-4xl text-gradient-gold">
+            <span class="counter" data-target="4.9" data-decimals="1">0</span>★
+          </div>
+          <div class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">Google Verified Rating (48+ Reviews)</div>
+        </div>
+        <div class="reveal-up" style="transition-delay: 80ms;">
+          <div class="font-display font-black text-3xl sm:text-4xl text-gradient-royal">
+            <span class="counter" data-target="500" data-decimals="0">0</span>+
+          </div>
+          <div class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">Students Mentored in Vidisha</div>
+        </div>
+        <div class="reveal-up" style="transition-delay: 160ms;">
+          <div class="font-display font-black text-3xl sm:text-4xl text-emerald-400">
+            <span class="counter" data-target="100" data-decimals="0">0</span>+
+          </div>
+          <div class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">OMR & CBT Mock Tests / Year</div>
+        </div>
+        <div class="reveal-up" style="transition-delay: 240ms;">
+          <div class="font-display font-black text-3xl sm:text-4xl text-amber-400">
+            <span class="counter" data-target="100" data-decimals="0">0</span>%
+          </div>
+          <div class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">NCERT Line-by-Line Mastery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. COURSES & BATCHES (FILTERABLE TABS + 3D TILT CARDS)
+       ======================================================================== -->
+  <section id="courses" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="reveal-up">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Academic Programs</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">
+            Engineered for <span class="text-gradient-gold">Top Ranks</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-xl text-sm sm:text-base">
+            Structured classroom programs designed for NEET-UG, JEE Main & Advanced, and CBSE Board excellence with daily practice problems and weekly performance analytics.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="reveal-up flex flex-wrap gap-2 bg-slate-900/60 p-1.5 rounded-2xl border border-slate-700/40">
+          <button class="course-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 transition" data-filter="all">All Programs</button>
+          <button class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition" data-filter="neet">NEET-UG</button>
+          <button class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition" data-filter="jee">JEE Main/Adv</button>
+          <button class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition" data-filter="foundation">Foundation</button>
+        </div>
+      </div>
+
+      <!-- Course Cards Grid -->
+      <div id="courses-grid" class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Course 1: NEET-UG -->
+        <div class="course-card reveal-up tilt-card glow-border-card rounded-3xl p-[1.5px]" data-category="neet">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold uppercase tracking-wider">Medical • NEET-UG</span>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-stethoscope"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl">NEET-UG Medical Target & Dropper Batch</h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Flagship medical entrance program featuring NCERT-first Biology taught personally by <strong class="text-amber-300">Dr. Ashish Shrivastava</strong>, paired with high-yield Physics, Chemistry, and strict NTA-pattern OMR Test Series.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Line-by-line NCERT Biology & Assertion-Reason Drills</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Weekly 720-Mark OMR Mock Tests & Error Analysis</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Dedicated 1-on-1 Doubt Resolution & Rank Mentorship</li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">Target: Class 11, 12 & Droppers</span>
+              <a href="#admissions" onclick="preselectCourse('NEET-UG Medical Target & Dropper Batch')" class="btn-magnetic px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold text-xs sm:text-sm transition">
+                Enquire Now <i class="fa-solid fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2: JEE Main & Advanced -->
+        <div class="course-card reveal-up tilt-card glow-border-card rounded-3xl p-[1.5px]" data-category="jee" style="transition-delay: 80ms;">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 text-xs font-extrabold uppercase tracking-wider">Engineering • IIT-JEE</span>
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-atom"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl">JEE Main & Advanced Rank-Booster Batch</h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Intensive analytical training in Physics, Chemistry, and Mathematics. Built to master multi-concept problems, speed-accuracy balance, and Computer-Based Test (CBT) temperament.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Daily Practice Problems (DPPs) & Graded Question Banks</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Full-Length NTA CBT Mock Exams & Percentile Tracking</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Previous 20 Years JEE Archive Mastery</li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">Target: Class 11, 12 & Droppers</span>
+              <a href="#admissions" onclick="preselectCourse('JEE Main & Advanced Batch')" class="btn-magnetic px-5 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500 text-indigo-300 hover:text-white font-bold text-xs sm:text-sm transition">
+                Enquire Now <i class="fa-solid fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3: Class 11 & 12 Integrated -->
+        <div class="course-card reveal-up tilt-card glow-border-card rounded-3xl p-[1.5px]" data-category="foundation" style="transition-delay: 120ms;">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-extrabold uppercase tracking-wider">Boards + Competitive</span>
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl">Class 11 & 12 CBSE + Competitive Integrated</h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Synchronized curriculum that secures 95%+ in CBSE Board exams while seamlessly building competitive problem-solving depth for NEET-UG and JEE Main.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Subjective Board Answer-Writing + Objective MCQs</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Complete PCB & PCM Syllabus Completion Ahead of Time</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Regular Parent-Teacher Progress Briefings</li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">Target: Class 11 & 12 (CBSE/MP Board)</span>
+              <a href="#admissions" onclick="preselectCourse('Class 11 & 12 CBSE + Competitive Integrated')" class="btn-magnetic px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-bold text-xs sm:text-sm transition">
+                Enquire Now <i class="fa-solid fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4: Class 9 & 10 Foundation -->
+        <div class="course-card reveal-up tilt-card glow-border-card rounded-3xl p-[1.5px]" data-category="foundation" style="transition-delay: 180ms;">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-extrabold uppercase tracking-wider">Early Edge • Foundation</span>
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl">Class 9 & 10 Foundation Batch</h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Build an unshakeable scientific and mathematical foundation early. Prepares young achievers for School Boards, Science/Math Olympiads, NTSE, and future NEET/JEE dominance.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sky-400"></i> Conceptual Science & Mathematics Beyond Textbooks</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sky-400"></i> Olympiad, NTSE & Logical Reasoning Workshops</li>
+                <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-sky-400"></i> Stress-Free Learning with Small Batch Attention</li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-400">Target: Class 9 & 10 Students</span>
+              <a href="#admissions" onclick="preselectCourse('Class 9 & 10 Foundation Batch')" class="btn-magnetic px-5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold text-xs sm:text-sm transition">
+                Enquire Now <i class="fa-solid fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. DIRECTOR & MENTOR SPOTLIGHT (DR. ASHISH SHRIVASTAVA)
+       ======================================================================== -->
+  <section id="mentor" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-amber-500/25 relative overflow-hidden">
+        <div class="orb w-80 h-80 bg-amber-500 -top-20 -right-20 opacity-20"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+          <!-- Mentor Portrait Card -->
+          <div class="lg:col-span-5 reveal-scale">
+            <div class="tilt-card rounded-3xl overflow-hidden border-2 border-amber-500/30 shadow-2xl relative aspect-[4/4.3]">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                alt="Dr. Ashish Shrivastava - Director Heritage Institute Vidisha"
+                onerror="this.src='https://placehold.co/800x860/0b1126/f59e0b?text=Dr.+Ashish+Shrivastava'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase">
+                  <i class="fa-solid fa-award"></i> Director & Lead Mentor
+                </div>
+                <h3 class="font-display font-black text-2xl text-white mt-2">Dr. Ashish Shrivastava</h3>
+                <p class="text-amber-300 text-xs sm:text-sm font-semibold">Biology & NEET/JEE Strategy Mentor</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mentor Philosophy -->
+          <div class="lg:col-span-7 space-y-6 reveal-up">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Leadership & Vision</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight">
+              Mentorship That Turns <span class="text-gradient-gold">Potential Into Rank</span>
+            </h2>
+            <blockquote class="border-l-4 border-amber-500 pl-5 italic text-slate-300 text-base sm:text-lg leading-relaxed">
+              "Cracking NEET or JEE isn't about memorizing endless pages—it's about crystal-clear NCERT fundamentals, disciplined daily testing, and having a mentor who never lets a student feel lost."
+            </blockquote>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Under the guidance of <strong class="text-white">Dr. Ashish Shrivastava</strong>, Heritage Institute has become Vidisha's most trusted destination for serious medical and engineering aspirants. Every student receives direct academic tracking, exam-temperament coaching, and stress-free career counseling.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-700/40 p-4">
+                <i class="fa-solid fa-dna text-amber-400 text-xl mb-2"></i>
+                <div class="font-display font-bold text-sm">NCERT Mastery</div>
+                <div class="text-xs text-slate-400 mt-1">Deep conceptual Biology & exam hacks</div>
+              </div>
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-700/40 p-4">
+                <i class="fa-solid fa-chart-line text-emerald-400 text-xl mb-2"></i>
+                <div class="font-display font-bold text-sm">Personal Tracking</div>
+                <div class="text-xs text-slate-400 mt-1">Individual score growth roadmaps</div>
+              </div>
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-700/40 p-4">
+                <i class="fa-solid fa-heart-pulse text-indigo-400 text-xl mb-2"></i>
+                <div class="font-display font-bold text-sm">Zero Stress</div>
+                <div class="text-xs text-slate-400 mt-1">Regular motivation & PTM support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. BENTO GRID: SUPPORT SERVICES & FACILITIES
+       ======================================================================== -->
+  <section id="facilities" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">360° Academic Ecosystem</span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">
+          World-Class <span class="text-gradient-royal">Facilities & Support</span>
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Everything an aspirant needs under one roof in Rajeev Nagar, Vidisha—designed to eliminate distractions and maximize focus.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- Bento 1 (Large) -->
+        <div class="md:col-span-3 reveal-blur tilt-card glass-card rounded-3xl p-7 border border-indigo-500/20 flex flex-col justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-book-bookmark"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl">Well-Stocked Reference Library</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Quiet, air-conditioned study zone stocked with NCERT exemplars, standard NEET/JEE reference volumes, and past 25-year solved archives.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 2 (Large) -->
+        <div class="md:col-span-3 reveal-blur tilt-card glass-card rounded-3xl p-7 border border-amber-500/20 flex flex-col justify-between" style="transition-delay: 80ms;">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl">Dedicated Doubt-Clearing Sessions</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Daily post-class doubt counters with subject experts so no student ever carries an unresolved concept home.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento 3 -->
+        <div class="md:col-span-2 reveal-blur tilt-card glass-card rounded-3xl p-6 border border-emerald-500/20" style="transition-delay: 120ms;">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-file-pen"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg">Regular OMR / CBT Mock Tests</h3>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2">Real exam simulation with instant OMR evaluation and rank analysis.</p>
+        </div>
+
+        <!-- Bento 4 -->
+        <div class="md:col-span-2 reveal-blur tilt-card glass-card rounded-3xl p-6 border border-sky-500/20" style="transition-delay: 160ms;">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg">Updated Study Material</h3>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2">Latest NTA-aligned modules, mind-maps, and formula handbooks.</p>
+        </div>
+
+        <!-- Bento 5 -->
+        <div class="md:col-span-2 reveal-blur tilt-card glass-card rounded-3xl p-6 border border-purple-500/20" style="transition-delay: 200ms;">
+          <div class="w-11 h-11 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg">Online E-Learning Resources</h3>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2">Digital revision notes, recorded backup lectures, and online quizzes.</p>
+        </div>
+
+        <!-- Bento 6 -->
+        <div class="md:col-span-3 reveal-blur tilt-card glass-card rounded-3xl p-6 border border-rose-500/20 flex items-start gap-4" style="transition-delay: 240ms;">
+          <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Career & Stress Counseling</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">One-on-one exam anxiety workshops, time-management coaching, and medical/engineering college counseling.</p>
+          </div>
+        </div>
+
+        <!-- Bento 7 -->
+        <div class="md:col-span-3 reveal-blur tilt-card glass-card rounded-3xl p-6 border border-teal-500/20 flex items-start gap-4" style="transition-delay: 280ms;">
+          <div class="w-11 h-11 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-people-roof"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Regular Parent-Teacher Meetings (PTMs)</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Transparent attendance alerts and monthly test score briefings keeping parents actively involved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. LIVE NOTICE BOARD (SYNCED WITH FIRESTORE)
+       ======================================================================== -->
+  <section id="notices" class="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-up">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-400">
+            <span class="live-dot"></span> Live Bulletin
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl mt-2">
+            Official <span class="text-gradient-gold">Notice Board</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">Real-time updates synced from Heritage Institute Admin</p>
+      </div>
+
+      <div id="notices-list" class="grid md:grid-cols-3 gap-6">
+        <!-- Populated dynamically via Firestore / Seeded defaults -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. CAMPUS & CLASSROOM GALLERY (DYNAMIC VIA ADMIN MEDIA MANAGER)
+       ======================================================================== -->
+  <section id="gallery" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal-up">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Inside Heritage Institute</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">
+            Campus & <span class="text-gradient-royal">Classroom Life</span>
+          </h2>
+        </div>
+        <button onclick="openAdminModal('media')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card border border-amber-500/30 text-xs font-bold text-amber-300 hover:bg-amber-500/10 transition self-start sm:self-auto">
+          <i class="fa-solid fa-images"></i> Manage Reference Photos
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via Firestore / Curated defaults -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. DUAL-DIRECTION INFINITE MARQUEE: STUDENT TESTIMONIALS
+       ======================================================================== -->
+  <section class="relative py-16 sm:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 reveal-up">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">4.9★ Verified Reviews</span>
+      <h2 class="font-display font-black text-3xl sm:text-5xl mt-2">
+        Loved by <span class="text-gradient-gold">Students & Parents</span>
+      </h2>
+    </div>
+
+    <div class="marquee-container space-y-6">
+      <!-- Row 1 (Left) -->
+      <div id="testimonial-row-1" class="marquee-row marquee-left"></div>
+      <!-- Row 2 (Right) -->
+      <div id="testimonial-row-2" class="marquee-row marquee-right"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       11. ADMISSION & FREE DEMO ENQUIRY FORM (FIREBASE FIRESTORE)
+       ======================================================================== -->
+  <section id="admissions" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Contact & Location Card -->
+        <div class="lg:col-span-5 space-y-6 reveal-up">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Start Your Journey</span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl leading-tight">
+            Book Your <span class="text-gradient-gold">Free Demo Class</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Experience Dr. Ashish Shrivastava's teaching methodology firsthand. Submit your details for an instant counseling callback and scholarship assessment slot.
+          </p>
+
+          <div class="glass-card rounded-3xl p-6 space-y-5 border border-slate-700/40">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Campus Address</div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Near Hanuman Mandir & Vishal Mega Mart, Rajeev Nagar, Block Colony, Vidisha, Madhya Pradesh - 464001
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone text-lg"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Admissions Helpline</div>
+                <a href="tel:+919827313828" class="text-sm font-bold text-emerald-400 hover:underline mt-1 block">+91 98273 13828</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-clock text-lg"></i>
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm">Institute Timings</div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Mon–Sat: 10:00 AM – 8:00 PM<br />
+                  Sunday: 10:00 AM – 2:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 reveal-scale">
+          <form id="admission-form" class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-500/25 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-700/40 pb-4">
+              <div>
+                <h3 class="font-display font-bold text-xl">Admission & Demo Enquiry</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Instant Reference ID generated upon submission</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">
+                <i class="fa-solid fa-bolt mr-1"></i> Live Sync
+              </span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Student Full Name *</label>
+                <input type="text" id="enq-name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-amber-400 transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Phone / WhatsApp *</label>
+                <input type="tel" id="enq-phone" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-amber-400 transition" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Target Course *</label>
+                <select id="enq-course" required class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-amber-400 transition">
+                  <option value="NEET-UG Medical Target & Dropper Batch">NEET-UG Medical Target & Dropper</option>
+                  <option value="JEE Main & Advanced Batch">JEE Main & Advanced</option>
+                  <option value="Class 11 & 12 CBSE + Competitive Integrated">Class 11 & 12 CBSE + Competitive</option>
+                  <option value="Class 9 & 10 Foundation Batch">Class 9 & 10 Foundation</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Current Class *</label>
+                <select id="enq-class" required class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-amber-400 transition">
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                  <option value="Dropper / Repeater">Dropper / Repeater</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Message or Query (Optional)</label>
+              <textarea id="enq-message" rows="3" placeholder="Mention preferred demo timing or scholarship test query..." class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-amber-400 transition"></textarea>
+            </div>
+
+            <button type="submit" id="enq-submit-btn" class="btn-magnetic w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/20 hover:shadow-amber-500/40 flex items-center justify-center gap-2">
+              <span>Submit Enquiry & Reserve Free Demo</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       12. FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-midnight/80 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="font-display font-extrabold text-lg">
+          HERITAGE <span class="text-amber-400">INSTITUTE</span>, VIDISHA
+        </div>
+        <p class="text-xs text-slate-400 mt-1">
+          Near Hanuman Mandir & Vishal Mega Mart, Rajeev Nagar, Block Colony, Vidisha (M.P.) - 464001
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-400">
+        <span>© 2026 Heritage Institute Vidisha</span>
+        <span>•</span>
+        <button onclick="openAdminModal('enquiries')" class="text-indigo-400 hover:text-indigo-300 font-bold">Admin CMS</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING STUDENT DOUBT / CALLBACK WIDGET BUTTON
+       ======================================================================== -->
+  <button id="open-doubt-btn" class="fixed bottom-6 right-6 z-40 btn-magnetic flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-xs sm:text-sm shadow-2xl shadow-indigo-600/40 border border-indigo-400/40 hover:scale-105">
+    <i class="fa-solid fa-headset text-base"></i>
+    <span>Ask Doubt / Callback</span>
+  </button>
+
+  <!-- ========================================================================
+       MODAL 1: STUDENT DOUBT & CALLBACK DESK
+       ======================================================================== -->
+  <div id="doubt-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-enter glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 border border-indigo-500/30 shadow-2xl relative">
+      <button onclick="closeModal('doubt-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-circle-question"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg">Student Doubt & Callback Desk</h3>
+          <p class="text-xs text-slate-400">Direct faculty response from Heritage Institute</p>
+        </div>
+      </div>
+
+      <form id="doubt-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">Your Name *</label>
+          <input type="text" id="doubt-name" required placeholder="Student Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">Phone Number *</label>
+          <input type="tel" id="doubt-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">Subject / Topic</label>
+          <select id="doubt-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-indigo-400">
+            <option value="Biology (NEET)">Biology (NEET)</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics (JEE)">Mathematics (JEE)</option>
+            <option value="Admission / Fee Callback">Admission / Fee Callback</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">Your Doubt or Callback Request *</label>
+          <textarea id="doubt-text" rows="3" required placeholder="Type your academic doubt or best time to call..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700/60 text-sm focus:outline-none focus:border-indigo-400"></textarea>
+        </div>
+        <button type="submit" class="btn-magnetic w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-bold text-sm shadow-lg">
+          Submit to Faculty Desk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ADMISSION SUCCESS MODAL (WITH GENERATED REFERENCE ID)
+       ======================================================================== -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-enter glass-card rounded-3xl max-w-md w-full p-7 text-center border border-emerald-500/40 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="font-display font-black text-2xl">Enquiry Confirmed!</h3>
+      <p class="text-slate-400 text-sm mt-2">
+        Thank you for choosing Heritage Institute, Vidisha. Our admissions counselor will reach out shortly.
+      </p>
+      <div class="my-5 p-4 rounded-2xl bg-slate-900/80 border border-amber-500/30">
+        <div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">Your Reference ID</div>
+        <div id="success-ref-id" class="font-display font-black text-2xl text-amber-400 mt-1">HI-VID-2026-0000</div>
+      </div>
+      <button onclick="closeModal('success-modal')" class="btn-magnetic w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: FULL ADMIN CMS DASHBOARD (FIREBASE BACKEND)
+       ======================================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="modal-enter glass-card rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col border border-indigo-500/30 shadow-2xl overflow-hidden">
+      <!-- Admin Header -->
+      <div class="p-5 sm:p-6 border-b border-slate-700/50 flex flex-wrap items-center justify-between gap-4 bg-slate-900/60">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl">Heritage Institute — Admin CMS</h3>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+              <span id="fb-status-badge" class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Sync Active
+              </span>
+              <span>|</span>
+              <span id="admin-uid-display" class="font-mono text-slate-400">UID: Connecting...</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeModal('admin-modal')" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="px-5 pt-3 border-b border-slate-700/50 flex gap-2 overflow-x-auto bg-slate-900/30">
+        <button class="admin-tab-btn active px-4 py-2.5 text-xs font-bold border-b-2 border-amber-400 text-amber-400 whitespace-nowrap" data-tab="enquiries">
+          <i class="fa-solid fa-user-graduate mr-1.5"></i> Enquiries (<span id="count-enquiries">0</span>)
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="breaking">
+          <i class="fa-solid fa-bullhorn mr-1.5"></i> Breaking News
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="notices">
+          <i class="fa-solid fa-clipboard-list mr-1.5"></i> Notices
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="media">
+          <i class="fa-solid fa-images mr-1.5"></i> Reference Gallery
+        </button>
+        <button class="admin-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="doubts">
+          <i class="fa-solid fa-headset mr-1.5"></i> Doubts (<span id="count-doubts">0</span>)
+        </button>
+      </div>
+
+      <!-- Admin Tab Content Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+        <!-- TAB 1: ENQUIRIES MANAGER -->
+        <div id="admin-tab-enquiries" class="admin-tab-panel space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h4 class="font-display font-bold text-base">Live Admission Enquiries</h4>
+            <select id="admin-enq-filter" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Enrolled">Enrolled</option>
+            </select>
+          </div>
+          <div id="admin-enquiries-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: BREAKING NEWS MANAGER -->
+        <div id="admin-tab-breaking" class="admin-tab-panel hidden space-y-5">
+          <form id="admin-breaking-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="new-breaking-text" required placeholder="Enter new breaking news headline for top ticker..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm focus:outline-none focus:border-amber-400" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap">
+              <i class="fa-solid fa-plus mr-1"></i> Publish Live
+            </button>
+          </form>
+          <div id="admin-breaking-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 3: NOTICES MANAGER -->
+        <div id="admin-tab-notices" class="admin-tab-panel hidden space-y-5">
+          <form id="admin-notice-form" class="grid sm:grid-cols-12 gap-3">
+            <input type="text" id="new-notice-title" required placeholder="Notice Title (e.g., H-SAT Scholarship Test Date)" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+            <select id="new-notice-tag" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+              <option value="Admissions">Admissions</option>
+              <option value="Exam Schedule">Exam Schedule</option>
+              <option value="Scholarship">Scholarship</option>
+              <option value="Result">Result</option>
+            </select>
+            <input type="text" id="new-notice-desc" required placeholder="Short description..." class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+            <button type="submit" class="sm:col-span-12 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Publish Notice to Board
+            </button>
+          </form>
+          <div id="admin-notices-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 4: REFERENCE MEDIA / GALLERY MANAGER -->
+        <div id="admin-tab-media" class="admin-tab-panel hidden space-y-5">
+          <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-200">
+            <i class="fa-solid fa-circle-info mr-1.5 text-indigo-400"></i>
+            Paste exact image URLs from your reference site (or any direct image URL) to dynamically update the Campus Gallery and persist them in Firestore.
+          </div>
+          <form id="admin-media-form" class="grid sm:grid-cols-12 gap-3">
+            <input type="url" id="new-media-url" required placeholder="https://... (Direct Image URL)" class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+            <input type="text" id="new-media-caption" required placeholder="Caption (e.g., Biology Smart Classroom)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+            <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">
+              Add Photo
+            </button>
+          </form>
+          <div id="admin-media-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- TAB 5: STUDENT DOUBTS DESK -->
+        <div id="admin-tab-doubts" class="admin-tab-panel hidden space-y-3">
+          <div id="admin-doubts-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: ANIMATIONS, INTERACTIONS & FULL FIREBASE BACKEND
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ========================================================================
+       1. SEEDED AUTHENTIC DEFAULT DATA (FALLBACK & INITIAL SEED)
+       ======================================================================== */
+    const DEFAULT_BREAKING = [
+      { id: 'seed-b1', text: '🔥 ADMISSIONS OPEN 2026–27: NEET-UG, JEE Main & Advanced, and Class 9–12 Foundation Batches at Heritage Institute, Vidisha!', active: true },
+      { id: 'seed-b2', text: '🏆 H-SAT Scholarship Test Every Sunday (10:00 AM) — Win up to 90% Tuition Fee Waiver!', active: true },
+      { id: 'seed-b3', text: '🧬 Free 3-Day Demo Classes by Dr. Ashish Shrivastava (NCERT-First Biology & NEET Strategy) — Call +91 98273 13828', active: true },
+      { id: 'seed-b4', text: '⭐ Rated 4.9/5.0 on Google (48+ Verified Reviews) — Vidisha’s Most Trusted Coaching Campus at Rajeev Nagar', active: true },
+    ];
+
+    const DEFAULT_NOTICES = [
+      { id: 'seed-n1', title: 'New NEET-UG Target & Dropper Batch Starting Monday', tag: 'Admissions', desc: 'Limited 40-student batch size with daily NCERT Biology drills by Dr. Ashish Shrivastava.', date: 'Dec 2026' },
+      { id: 'seed-n2', title: 'H-SAT 2026 Scholarship Cum Admission Test', tag: 'Scholarship', desc: 'Register at Rajeev Nagar campus or online to avail merit scholarships for JEE & NEET.', date: 'Every Sunday' },
+      { id: 'seed-n3', title: 'All-India Pattern OMR & CBT Major Mock Test Series', tag: 'Exam Schedule', desc: 'Open for both Heritage students and external Vidisha aspirants. Detailed rank card provided.', date: 'Ongoing' },
+    ];
+
+    const DEFAULT_GALLERY = [
+      { id: 'seed-g1', url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b652?auto=format&fit=crop&w=800&q=80', caption: 'Interactive Concept-First Classroom Sessions' },
+      { id: 'seed-g2', url: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80', caption: 'NCERT Biology & Science Practical Focus' },
+      { id: 'seed-g3', url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80', caption: 'Weekly OMR & CBT Mock Test Environment' },
+      { id: 'seed-g4', url: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80', caption: 'Well-Stocked Reference Library & Self-Study Zone' },
+      { id: 'seed-g5', url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80', caption: 'Dedicated 1-on-1 Doubt Clearing Counters' },
+      { id: 'seed-g6', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80', caption: 'Felicitation & Top Achievers Mentorship' },
+    ];
+
+    const TESTIMONIALS = [
+      { name: 'Riya Sharma', role: 'NEET Aspirant', text: 'Dr. Ashish Shrivastava makes NCERT Biology feel effortless. Every line is explained with clinical clarity and memory tricks.' },
+      { name: 'Aditya Verma', role: 'JEE Main Batch', text: 'The weekly CBT tests and daily practice problems boosted my Physics and Maths accuracy dramatically. Best coaching in Vidisha!' },
+      { name: 'Sneha Raghuwanshi', role: 'Class 12 PCB', text: 'Small batch size means every doubt is solved on the same day. The library and calm study environment are unmatched.' },
+      { name: 'Pranav Joshi', role: 'Foundation Class 10', text: 'Joined in Class 9 and my conceptual base for Olympiads and future NEET is already rock solid. Teachers are super supportive.' },
+      { name: 'Mrs. Sunita Dubey', role: 'Parent', text: 'Regular PTMs and honest feedback from Dr. Ashish sir gave us complete peace of mind. Truly 4.9-star quality education in Vidisha.' },
+      { name: 'Karan Patel', role: 'NEET Dropper Batch', text: 'The OMR test analysis helped me eliminate silly mistakes and jump over 140 marks in my mock tests.' },
+    ];
+
+    /* ========================================================================
+       2. APPLICATION STATE & FIREBASE INITIALIZATION
+       ======================================================================== */
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useCloud = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'heritage-institute-vidisha';
+
+    let state = {
+      enquiries: [],
+      breaking: [...DEFAULT_BREAKING],
+      notices: [...DEFAULT_NOTICES],
+      gallery: [...DEFAULT_GALLERY],
+      doubts: [],
+    };
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // RULE 3: Auth BEFORE any Firestore queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              currentUser = user;
+              useCloud = true;
+              document.getElementById('admin-uid-display').textContent = `UID: ${user.uid}`;
+              document.getElementById('fb-status-badge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Cloud Sync Active`;
+              attachFirestoreListeners();
+            }
+          });
+        } else {
+          // Graceful local mode if running outside Firebase environment
+          document.getElementById('admin-uid-display').textContent = `Mode: Local Preview`;
+          document.getElementById('fb-status-badge').innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Local Interactive Mode`;
+          renderAll();
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        renderAll();
+      }
+    }
+
+    // Helper for strict Rule 1 public collection path
+    function getPublicCol(colName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', colName);
+    }
+
+    // Attach real-time Firestore listeners (Rule 2: No complex queries; sort in memory)
+    function attachFirestoreListeners() {
+      if (!currentUser || !db) return;
+
+      // 1. Enquiries Listener
+      onSnapshot(getPublicCol('enquiries'), (snap) => {
+        state.enquiries = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminEnquiries();
+      }, (err) => console.error('Enquiries snapshot error:', err));
+
+      // 2. Breaking News Listener
+      onSnapshot(getPublicCol('breaking_news'), (snap) => {
+        const docs = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.breaking = docs.length > 0 ? docs : [...DEFAULT_BREAKING];
+        renderBreakingTicker();
+        renderAdminBreaking();
+      }, (err) => console.error('Breaking news snapshot error:', err));
+
+      // 3. Notices Listener
+      onSnapshot(getPublicCol('notices'), (snap) => {
+        const docs = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.notices = docs.length > 0 ? docs : [...DEFAULT_NOTICES];
+        renderNotices();
+        renderAdminNotices();
+      }, (err) => console.error('Notices snapshot error:', err));
+
+      // 4. Gallery Media Listener
+      onSnapshot(getPublicCol('gallery_media'), (snap) => {
+        const docs = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.gallery = docs.length > 0 ? docs : [...DEFAULT_GALLERY];
+        renderGallery();
+        renderAdminMedia();
+      }, (err) => console.error('Gallery snapshot error:', err));
+
+      // 5. Doubts Listener
+      onSnapshot(getPublicCol('doubts'), (snap) => {
+        state.doubts = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminDoubts();
+      }, (err) => console.error('Doubts snapshot error:', err));
+    }
+
+    /* ========================================================================
+       3. RENDERING FUNCTIONS
+       ======================================================================== */
+    function renderAll() {
+      renderBreakingTicker();
+      renderNotices();
+      renderGallery();
+      renderTestimonials();
+      renderAdminEnquiries();
+      renderAdminBreaking();
+      renderAdminNotices();
+      renderAdminMedia();
+      renderAdminDoubts();
+    }
+
+    function renderBreakingTicker() {
+      const track = document.getElementById('breaking-ticker-track');
+      const activeItems = state.breaking.filter((b) => b.active !== false);
+      const list = activeItems.length ? activeItems : DEFAULT_BREAKING;
+      const html = list
+        .map((item) => `<span class="inline-flex items-center gap-3 whitespace-nowrap">${escapeHtml(item.text)} <i class="fa-solid fa-diamond text-[8px] text-amber-400"></i></span>`)
+        .join('');
+      // Duplicate content for seamless infinite loop
+      track.innerHTML = html + html;
+    }
+
+    function renderNotices() {
+      const container = document.getElementById('notices-list');
+      container.innerHTML = state.notices
+        .map((n, idx) => `
+          <div class="glass-card rounded-3xl p-6 border border-slate-700/40 hover:border-amber-500/40 transition flex flex-col justify-between" style="transition-delay:${idx * 60}ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">${escapeHtml(n.tag || 'Notice')}</span>
+                <span class="text-xs text-slate-400 font-semibold"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(n.date || 'Live')}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg leading-snug">${escapeHtml(n.title)}</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">${escapeHtml(n.desc)}</p>
+            </div>
+            <a href="#admissions" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 mt-5">
+              Register / Know More <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        `).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = state.gallery
+        .map((img) => `
+          <div class="tilt-card group relative rounded-3xl overflow-hidden aspect-[4/3] border border-slate-700/50 shadow-xl">
+            <img
+              src="${escapeHtml(img.url)}"
+              alt="${escapeHtml(img.caption)}"
+              onerror="this.src='https://placehold.co/800x600/0b1126/f59e0b?text=Heritage+Institute+Vidisha'"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-85 group-hover:opacity-100 transition"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-display font-bold text-sm sm:text-base text-white">${escapeHtml(img.caption)}</p>
+            </div>
+          </div>
+        `).join('');
+      initTiltCards();
+    }
+
+    function renderTestimonials() {
+      const cardHtml = TESTIMONIALS.map((t) => `
+        <div class="glass-card rounded-3xl p-6 w-80 sm:w-96 shrink-0 border border-slate-700/40">
+          <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">"${escapeHtml(t.text)}"</p>
+          <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+            <div>
+              <div class="font-display font-bold text-sm">${escapeHtml(t.name)}</div>
+              <div class="text-xs text-slate-400">${escapeHtml(t.role)}</div>
+            </div>
+            <i class="fa-solid fa-quote-right text-indigo-500/40 text-xl"></i>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('testimonial-row-1').innerHTML = cardHtml + cardHtml;
+      document.getElementById('testimonial-row-2').innerHTML = cardHtml + cardHtml;
+    }
+
+    /* ========================================================================
+       4. ADMIN DASHBOARD RENDERERS & CRUD ACTIONS
+       ======================================================================== */
+    function renderAdminEnquiries() {
+      document.getElementById('count-enquiries').textContent = state.enquiries.length;
+      const filter = document.getElementById('admin-enq-filter').value;
+      const filtered = filter === 'all' ? state.enquiries : state.enquiries.filter((e) => e.status === filter);
+      const container = document.getElementById('admin-enquiries-list');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No enquiries found yet. Submit the Admission Form to see real-time entries here!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((e) => `
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-display font-bold text-sm">${escapeHtml(e.name)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[11px] font-mono font-bold">${escapeHtml(e.refId || '')}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${e.status === 'Enrolled' ? 'bg-emerald-500/20 text-emerald-400' : e.status === 'Contacted' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-rose-500/20 text-rose-300'}">${escapeHtml(e.status || 'New')}</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              <i class="fa-solid fa-phone mr-1"></i>${escapeHtml(e.phone)} • ${escapeHtml(e.course)} (${escapeHtml(e.studentClass)})
+            </div>
+            ${e.message ? `<div class="text-xs text-slate-300 italic">"${escapeHtml(e.message)}"</div>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="window.updateEnquiryStatus('${e.id}', 'Contacted')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/40 text-indigo-300 text-xs font-bold">Contacted</button>
+            <button onclick="window.updateEnquiryStatus('${e.id}', 'Enrolled')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold">Enrolled</button>
+            <button onclick="window.deleteItem('enquiries', '${e.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminBreaking() {
+      const container = document.getElementById('admin-breaking-list');
+      container.innerHTML = state.breaking.map((b) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/50 flex items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm ${b.active === false ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(b.text)}</div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="window.toggleBreaking('${b.id}', ${b.active === false})" class="px-2.5 py-1 rounded-lg text-xs font-bold ${b.active === false ? 'bg-slate-700 text-slate-300' : 'bg-emerald-500/20 text-emerald-400'}">
+              ${b.active === false ? 'Inactive' : 'Live'}
+            </button>
+            <button onclick="window.deleteItem('breaking_news', '${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminNotices() {
+      const container = document.getElementById('admin-notices-list');
+      container.innerHTML = state.notices.map((n) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/50 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm">${escapeHtml(n.title)} <span class="text-[11px] text-amber-400 ml-1">[${escapeHtml(n.tag)}]</span></div>
+            <div class="text-xs text-slate-400">${escapeHtml(n.desc)}</div>
+          </div>
+          <button onclick="window.deleteItem('notices', '${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs shrink-0"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMedia() {
+      const container = document.getElementById('admin-media-list');
+      container.innerHTML = state.gallery.map((m) => `
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/50 flex items-center gap-3">
+          <img src="${escapeHtml(m.url)}" onerror="this.src='https://placehold.co/120x90/0b1126/f59e0b?text=Photo'" class="w-16 h-12 rounded-lg object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold truncate">${escapeHtml(m.caption)}</div>
+            <div class="text-[10px] text-slate-400 truncate">${escapeHtml(m.url)}</div>
+          </div>
+          <button onclick="window.deleteItem('gallery_media', '${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs shrink-0"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminDoubts() {
+      document.getElementById('count-doubts').textContent = state.doubts.length;
+      const container = document.getElementById('admin-doubts-list');
+      if (!state.doubts.length) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No student doubts or callback requests yet.</div>`;
+        return;
+      }
+      container.innerHTML = state.doubts.map((d) => `
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/50 flex items-start justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm">${escapeHtml(d.name)} <span class="text-xs text-indigo-400 font-normal">• ${escapeHtml(d.subject)}</span></div>
+            <div class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-phone mr-1"></i>${escapeHtml(d.phone)}</div>
+            <p class="text-xs text-slate-200 mt-2">${escapeHtml(d.text)}</p>
+          </div>
+          <button onclick="window.deleteItem('doubts', '${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs shrink-0"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       5. FORM SUBMISSIONS & FIRESTORE WRITE HANDLERS
+       ======================================================================== */
+    // Admission Enquiry Form
+    document.getElementById('admission-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const refId = `HI-VID-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const payload = {
+        refId,
+        name: document.getElementById('enq-name').value.trim(),
+        phone: document.getElementById('enq-phone').value.trim(),
+        course: document.getElementById('enq-course').value,
+        studentClass: document.getElementById('enq-class').value,
+        message: document.getElementById('enq-message').value.trim(),
+        status: 'New',
+        createdAt: Date.now(),
+      };
+
+      if (useCloud && currentUser) {
+        await addDoc(getPublicCol('enquiries'), payload);
+      } else {
+        state.enquiries.unshift({ id: 'local-' + Date.now(), ...payload });
+        renderAdminEnquiries();
+      }
+
+      document.getElementById('success-ref-id').textContent = refId;
+      document.getElementById('success-modal').classList.remove('hidden');
+      e.target.reset();
+      showToast('Enquiry submitted successfully!', 'emerald');
+    });
+
+    // Student Doubt Form
+    document.getElementById('doubt-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('doubt-name').value.trim(),
+        phone: document.getElementById('doubt-phone').value.trim(),
+        subject: document.getElementById('doubt-subject').value,
+        text: document.getElementById('doubt-text').value.trim(),
+        createdAt: Date.now(),
+      };
+
+      if (useCloud && currentUser) {
+        await addDoc(getPublicCol('doubts'), payload);
+      } else {
+        state.doubts.unshift({ id: 'local-' + Date.now(), ...payload });
+        renderAdminDoubts();
+      }
+
+      e.target.reset();
+      window.closeModal('doubt-modal');
+      showToast('Your doubt has been sent to our faculty desk!', 'indigo');
+    });
+
+    // Admin: Add Breaking News
+    document.getElementById('admin-breaking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = document.getElementById('new-breaking-text').value.trim();
+      if (!text) return;
+      const payload = { text, active: true, createdAt: Date.now() };
+
+      if (useCloud && currentUser) {
+        await addDoc(getPublicCol('breaking_news'), payload);
+      } else {
+        state.breaking.unshift({ id: 'local-' + Date.now(), ...payload });
+        renderBreakingTicker();
+        renderAdminBreaking();
+      }
+      e.target.reset();
+      showToast('Breaking news published live!', 'amber');
+    });
+
+    // Admin: Add Notice
+    document.getElementById('admin-notice-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('new-notice-title').value.trim(),
+        tag: document.getElementById('new-notice-tag').value,
+        desc: document.getElementById('new-notice-desc').value.trim(),
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        createdAt: Date.now(),
+      };
+
+      if (useCloud && currentUser) {
+        await addDoc(getPublicCol('notices'), payload);
+      } else {
+        state.notices.unshift({ id: 'local-' + Date.now(), ...payload });
+        renderNotices();
+        renderAdminNotices();
+      }
+      e.target.reset();
+      showToast('Notice published to board!', 'emerald');
+    });
+
+    // Admin: Add Gallery Media
+    document.getElementById('admin-media-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        url: document.getElementById('new-media-url').value.trim(),
+        caption: document.getElementById('new-media-caption').value.trim(),
+        createdAt: Date.now(),
+      };
+
+      if (useCloud && currentUser) {
+        await addDoc(getPublicCol('gallery_media'), payload);
+      } else {
+        state.gallery.unshift({ id: 'local-' + Date.now(), ...payload });
+        renderGallery();
+        renderAdminMedia();
+      }
+      e.target.reset();
+      showToast('Reference photo added to gallery!', 'amber');
+    });
+
+    // Global Admin Action Helpers
+    window.updateEnquiryStatus = async (id, status) => {
+      if (useCloud && currentUser && !id.startsWith('local-')) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'enquiries', id), { status });
+      } else {
+        const item = state.enquiries.find((e) => e.id === id);
+        if (item) item.status = status;
+        renderAdminEnquiries();
+      }
+      showToast(`Status updated to ${status}`, 'indigo');
+    };
+
+    window.toggleBreaking = async (id, newActive) => {
+      if (useCloud && currentUser && !id.startsWith('seed-') && !id.startsWith('local-')) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'breaking_news', id), { active: newActive });
+      } else {
+        const item = state.breaking.find((b) => b.id === id);
+        if (item) item.active = newActive;
+        renderBreakingTicker();
+        renderAdminBreaking();
+      }
+    };
+
+    window.deleteItem = async (colName, id) => {
+      if (useCloud && currentUser && !id.startsWith('seed-') && !id.startsWith('local-')) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', colName, id));
+      } else {
+        const map = { enquiries: 'enquiries', breaking_news: 'breaking', notices: 'notices', gallery_media: 'gallery', doubts: 'doubts' };
+        const key = map[colName];
+        state[key] = state[key].filter((x) => x.id !== id);
+        renderAll();
+      }
+      showToast('Item removed', 'amber');
+    };
+
+    document.getElementById('admin-enq-filter').addEventListener('change', renderAdminEnquiries);
+
+    /* ========================================================================
+       6. UI INTERACTIONS, MODALS, THEME, COURSE FILTERS & TOASTS
+       ======================================================================== */
+    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+    window.openAdminModal = (tab = 'enquiries') => {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      switchAdminTab(tab);
+    };
+    window.preselectCourse = (courseName) => {
+      const sel = document.getElementById('enq-course');
+      for (const opt of sel.options) {
+        if (opt.value === courseName) { sel.value = courseName; break; }
+      }
+    };
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-amber-400', active);
+        btn.classList.toggle('text-amber-400', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      document.querySelectorAll('.admin-tab-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+    });
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => window.openAdminModal('enquiries'));
+    document.getElementById('mobile-admin-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.openAdminModal('enquiries');
+    });
+    document.getElementById('open-doubt-btn').addEventListener('click', () => {
+      document.getElementById('doubt-modal').classList.remove('hidden');
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((l) => {
+      l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    // Dark / Light Mode Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light-mode');
+      document.getElementById('theme-icon').className = isLight ? 'fa-solid fa-moon text-sm text-indigo-600' : 'fa-solid fa-sun text-sm text-amber-400';
+    });
+
+    // Course Filter Tabs
+    document.querySelectorAll('.course-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.course-filter-btn').forEach((b) => {
+          b.classList.remove('bg-amber-500', 'text-slate-950');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('bg-amber-500', 'text-slate-950');
+        btn.classList.remove('text-slate-300');
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.course-card').forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+
+    function showToast(msg, color = 'emerald') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl glass-card border border-${color}-500/40 text-xs sm:text-sm font-bold text-white shadow-2xl flex items-center gap-2 modal-enter`;
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-${color}-400"></i> <span>${escapeHtml(msg)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* ========================================================================
+       7. ULTRA-ANIMATION ENGINE (CANVAS, TYPING, SCROLL REVEAL, 3D TILT, COUNTERS)
+       ======================================================================== */
+    // Scroll Progress & Spotlight
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${pct}%`;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+    });
+
+    // Kinetic Typing Tagline
+    const phrases = ['NEET-UG Excellence', 'JEE Main & Advanced', 'CBSE Foundation (9–12)', "Dr. Ashish Shrivastava's Mentorship"];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const el = document.getElementById('typing-tagline');
+      const current = phrases[pIdx];
+      el.textContent = deleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
+      let delay = deleting ? 40 : 75;
+      if (!deleting && cIdx > current.length) {
+        delay = 1800;
+        deleting = true;
+      } else if (deleting && cIdx < 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        cIdx = 0;
+        delay = 300;
+      }
+      setTimeout(typeLoop, delay);
+    }
+
+    // IntersectionObserver for Scroll Reveals & Animated Counters
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          // Trigger counters inside revealed element
+          entry.target.querySelectorAll('.counter').forEach(animateCounter);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-up, .reveal-scale, .reveal-blur').forEach((el) => revealObserver.observe(el));
+
+    function animateCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1600;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // 3D Tilt Cards
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+        };
+      });
+    }
+
+    // Magnetic Button Ripple
+    document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+      btn.addEventListener('click', function (e) {
+        const circle = document.createElement('span');
+        const diameter = Math.max(this.clientWidth, this.clientHeight);
+        const rect = this.getBoundingClientRect();
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+        circle.classList.add('ripple-effect');
+        const old = this.querySelector('.ripple-effect');
+        if (old) old.remove();
+        this.appendChild(circle);
+      });
+    });
+
+    // Interactive HTML5 Hero Constellation / Molecular Particle Canvas
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.offsetWidth;
+        height = canvas.height = canvas.parentElement.offsetHeight;
+        const count = Math.min(Math.floor((width * height) / 15000), 75);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2 + 1.2,
+          color: Math.random() > 0.4 ? 'rgba(99, 102, 241, 0.7)' : 'rgba(245, 158, 11, 0.75)',
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Subtle mouse repulsion
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius && dist > 0) {
+              p.x += (dx / dist) * 1.2;
+              p.y += (dy / dist) * 1.2;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 120) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      animate();
+    }
+
+    // Boot everything on window load
+    window.addEventListener('load', () => {
+      renderAll();
+      initTiltCards();
+      typeLoop();
+      initHeroCanvas();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
